@@ -1,0 +1,11 @@
+{
+  "versionCode": 1,
+  "versionName": "1.0.0",
+  "minSupportedApi": 28,
+  "apkUrl": "https://github.com/haokiet97/vnjav_tv_release/releases/download/v1.0.0/vnjav-tv-1.0.0.apk",
+  "sizeBytes": 3172044,
+  "sha256": "57b527011412491ea09683864d1f2b06f450ef369c1015737841487f152e7fb7",
+  "changelog": "- Bản release đầu tiên (TV): Home/Detail/Search/Settings + HLS player (fake-PNG MPEG-TS)\n- Sửa logic gate, ổn định pipeline phát video",
+  "mandatory": false,
+  "publishedAt": "2026-12-05T21:20:00Z"
+}
