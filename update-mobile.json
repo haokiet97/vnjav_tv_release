@@ -1,0 +1,11 @@
+{
+  "versionCode": 2,
+  "versionName": "1.0.1",
+  "minSupportedApi": 28,
+  "apkUrl": "https://github.com/haokiet97/vnjav_tv_release/releases/download/v1.0.0/vnjav-mobile-1.0.0.apk",
+  "sizeBytes": 3335673,
+  "sha256": "994651a0f969b40c88d4ca38fd5b28168e4397c6d885e48d3f463f2f195e3dfb",
+  "changelog": "- Bản mobile đầu tiên (grid 2 cột, detail dọc, player landscape, vietsub)\n- OTA tự động kiểm tra/tải/cài bản mới",
+  "mandatory": false,
+  "publishedAt": "2026-12-05T23:10:00Z"
+}
