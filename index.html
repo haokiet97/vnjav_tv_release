@@ -237,6 +237,19 @@
   .copy-btn.copied { color: var(--ok); border-color: rgba(74,222,128,.5); }
   .card .btn { width: 100%; margin-top: 20px; }
   .label-hash { font-size: .78rem; color: var(--ink-faint); margin: 22px 0 8px; display: block; }
+  .dl-code {
+    border: 1px dashed rgba(255,59,71,.4); border-radius: 10px;
+    background: rgba(255,59,71,.06); padding: 12px 14px;
+  }
+  .dl-code-num { display: flex; align-items: center; gap: 10px; }
+  .dl-code-num code {
+    flex: 1; font-size: 1.5rem; font-weight: 700; letter-spacing: 3px;
+    color: var(--ink); background: none; padding: 0;
+  }
+  .dl-code-hint { margin: 8px 0 0; font-size: .82rem; color: var(--ink-muted); line-height: 1.5; }
+  .dl-code-hint strong { color: var(--ink); }
+  .dl-code-hint code { font-size: .8rem; }
+  .dl-inline-code { color: var(--accent); font-variant-numeric: tabular-nums; letter-spacing: 1px; }
 
   /* ---------- Steps / install ---------- */
   .install-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -289,6 +302,39 @@
   .cert-line span, .cert-line code { min-width: 0; max-width: 100%; }
   .cert-line code { color: var(--ink-muted); word-break: break-all; overflow-wrap: anywhere; }
 
+  /* ---------- Legal (adult warning + disclaimer) ---------- */
+  .legal { display: grid; gap: 20px; }
+  .legal-box {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 26px 28px;
+    display: flex; gap: 18px; align-items: flex-start;
+  }
+  .legal-box--warn {
+    border-color: rgba(255,59,71,.35);
+    background: linear-gradient(180deg, rgba(255,59,71,.08), var(--surface));
+  }
+  .legal-box .legal-ico {
+    flex: none; width: 46px; height: 46px; border-radius: 12px;
+    display: grid; place-items: center;
+    background: rgba(255,59,71,.12); color: var(--accent);
+    border: 1px solid rgba(255,59,71,.28);
+  }
+  .legal-box .legal-ico svg { width: 24px; height: 24px; }
+  .legal-box h3 { margin: 0 0 8px; font-size: 1.12rem; }
+  .legal-box p { margin: 0 0 12px; color: var(--ink-muted); font-size: .95rem; }
+  .legal-box p:last-child { margin-bottom: 0; }
+  .legal-box ul { margin: 0; padding-left: 20px; color: var(--ink-muted); font-size: .93rem; display: grid; gap: 7px; }
+  .legal-box li { line-height: 1.55; }
+  .legal-box strong { color: var(--ink); font-weight: 600; }
+  .legal-box .badge-18 {
+    display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px;
+    border-radius: 7px; border: 1.5px solid var(--accent); color: var(--accent);
+    font-weight: 800; font-size: .82rem; letter-spacing: .5px; vertical-align: middle; margin-right: 6px;
+  }
+  @media (max-width: 540px) {
+    .legal-box { flex-direction: column; gap: 14px; padding: 22px; }
+  }
+
   /* ---------- Footer ---------- */
   footer.site-footer { padding: 48px 0 40px; background: var(--bg-elevated); border-top: 1px solid var(--border); }
   .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: flex-start; }
@@ -336,6 +382,7 @@
       <a class="hide-sm" href="#tai-ve">Tải về</a>
       <a class="hide-sm" href="#huong-dan">Hướng dẫn</a>
       <a class="hide-sm" href="#an-toan">An toàn</a>
+      <a class="hide-sm" href="#canh-bao">18+</a>
       <a class="nav-cta" href="#tai-ve">Tải ngay</a>
     </nav>
   </div>
@@ -403,6 +450,16 @@
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 012-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
             </button>
           </div>
+          <span class="label-hash">Mã Downloader (AFTVnews)</span>
+          <div class="dl-code">
+            <div class="dl-code-num">
+              <code id="tv-dlcode">5186508</code>
+              <button class="copy-btn" type="button" data-copy="tv-dlcode" aria-label="Sao chép mã Downloader">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 012-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+            <p class="dl-code-hint">Mở app <strong>Downloader</strong> trên TV → nhập mã <code>5186508</code> → tải &amp; cài. Tương đương <code>aftv.news/5186508</code>.</p>
+          </div>
           <a class="btn btn-primary" href="https://github.com/haokiet97/vnjav_tv_release/releases/latest/download/vnjav-tv-1.0.1.apk">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
             Tải APK cho TV
@@ -456,10 +513,11 @@
         <div class="panel">
           <h3><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg> Trên Android TV</h3>
           <ol class="steps">
-            <li>Tải file <strong>APK cho TV</strong>, hoặc chép qua USB / dùng app Downloader trên TV.</li>
+            <li>Cài app <strong>Downloader</strong> (AFTVnews) từ Google Play trên TV, mở app và bật cho phép cài từ nguồn ngoài khi được hỏi.</li>
+            <li>Trong Downloader, nhập mã <strong class="dl-inline-code">5186508</strong> (tương đương <code>aftv.news/5186508</code>) rồi tải file APK.</li>
+            <li>Sau khi tải xong, chọn <strong>Cài đặt</strong> để cài đặt. (Cách khác: tải file <strong>APK cho TV</strong> rồi chép qua USB.)</li>
             <li>Nếu dùng máy tính: <code>adb install -r vnjav-tv-1.0.1.apk</code>.</li>
-            <li>Trên TV, vào <strong>Cài đặt → Bảo mật → Cài ứng dụng không rõ nguồn gốc</strong> và bật cho trình quản lý file / Downloader.</li>
-            <li>Mở file APK và chọn <strong>Cài đặt</strong>, sau đó mở VNJav từ màn hình chính.</li>
+            <li>Mở VNJav từ màn hình chính TV.</li>
           </ol>
         </div>
 
@@ -520,6 +578,60 @@
     </div>
   </section>
 
+  <!-- ===== Adult content warning ===== -->
+  <section class="block" id="canh-bao" aria-labelledby="warn-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Cảnh báo</p>
+        <h2 id="warn-title">Nội dung dành cho người lớn</h2>
+        <p>VNJav là ứng dụng trình duyệt/phát nội dung. Một số nguồn video có thể chứa nội dung <strong>dành riêng cho người trưởng thành (18+)</strong>.</p>
+      </div>
+      <div class="legal">
+        <div class="legal-box legal-box--warn">
+          <span class="legal-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v6m0 3.5h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          </span>
+          <div>
+            <h3><span class="badge-18">18+</span>Chỉ dành cho người đủ 18 tuổi</h3>
+            <ul>
+              <li>Ứng dụng <strong>không dành cho người dưới 18 tuổi</strong>. Người dùng tự chịu trách nhiệm xác nhận độ tuổi của mình.</li>
+              <li>Phụ huynh/người giám hộ cần cân nhắc và <strong>không cài đặt cho trẻ vị thành niên</strong>. Không khuyến khích sử dụng chung thiết bị với trẻ nhỏ.</li>
+              <li>Bạn tự chịu trách nhiệm về việc truy cập nội dung và việc nội dung đó có hợp pháp tại khu vực cư trú của bạn hay không.</li>
+              <li>Một số nguồn nội dung có thể yêu cầu tài khoản hoặc yêu cầu xác minh độ tuổi theo quy định của nhà cung cấp đó.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Copyright disclaimer ===== -->
+  <section class="block" id="mien-tru" aria-labelledby="tm-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Miễn trừ trách nhiệm</p>
+        <h2 id="tm-title">Bản quyền &amp; trách nhiệm nội dung</h2>
+        <p>VNJav chỉ là <strong>trình duyệt / trình phát</strong> (client). Ứng dụng <strong>không lưu trữ, không sở hữu và không kiểm soát</strong> bất kỳ nội dung video nào.</p>
+      </div>
+      <div class="legal">
+        <div class="legal-box">
+          <span class="legal-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 10.5l5 3-5 3v-6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </span>
+          <div>
+            <ul>
+              <li>Toàn bộ nội dung hiển thị/phát lại được <strong>cung cấp bởi các bên thứ ba</strong> (các trang web/nguồn phát bên ngoài) mà người dùng tự chọn. Nguồn video không do VNJav lưu trữ, phát sóng hay phân phối.</li>
+              <li>VNJav <strong>không giữ bản quyền</strong> và <strong>không chịu trách nhiệm</strong> về tính hợp pháp, bản quyền hay chất lượng của nội dung do bên thứ ba cung cấp.</li>
+              <li>Nếu bạn là chủ sở hữu bản quyền và cho rằng nội dung bị xâm phạm, vui lòng liên hệ trực tiếp <strong>nhà cung cấp nguồn</strong> đang lưu trữ nội dung đó — đây là bên duy nhất có quyền và khả năng gỡ bỏ nội dung.</li>
+              <li>Người dùng tự chịu trách nhiệm tuân thủ <strong>luật pháp sở tại</strong> và các điều khoản của nguồn nội dung khi sử dụng ứng dụng.</li>
+              <li>Mã nguồn ứng dụng (client) được phát hành công khai; ứng dụng được cung cấp <strong>"nguyên trạng" (as-is)</strong>, không kèm bảo đảm dưới bất kỳ hình thức nào.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== Footer ===== -->
   <footer class="site-footer" aria-labelledby="footer-title">
     <div class="wrap">
@@ -534,10 +646,13 @@
           <a href="https://github.com/haokiet97/vnjav_tv_release/releases/latest/download/vnjav-tv-1.0.1.apk.sha256">SHA-256 bản TV</a>
           <a href="https://github.com/haokiet97/vnjav_tv_release/releases/latest/download/vnjav-mobile-1.0.1.apk.sha256">SHA-256 bản Mobile</a>
           <a href="https://github.com/haokiet97/vnjav_tv_release/blob/main/LICENSE">Giấy phép MIT</a>
+          <a href="#canh-bao">Cảnh báo 18+</a>
+          <a href="#mien-tru">Miễn trừ trách nhiệm</a>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© 2026 VNJav · Giấy phép MIT</span>
+        <span>Ứng dụng chỉ là trình phát — nội dung do bên thứ ba cung cấp</span>
         <span>Android TV &amp; Mobile · v1.0.1</span>
       </div>
     </div>
