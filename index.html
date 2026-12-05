@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>VNJav — Trình xem phim cho Android TV &amp; Mobile</title>
+<meta name="description" content="VNJav là trình giải trí xem phim cho Android TV và điện thoại Android. Tải APK v1.0.1 ký chính thức, kiểm tra SHA-256 và cập nhật OTA trong ứng dụng." />
+<meta name="theme-color" content="#0b0b0f" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="VNJav — Trình xem phim cho Android TV &amp; Mobile" />
+<meta property="og:description" content="Tải VNJav v1.0.1 cho Android TV và Mobile. APK ký chính thức, có SHA-256 để kiểm tra và hỗ trợ cập nhật trong ứng dụng." />
+<meta property="og:image" content="https://haokiet97.github.io/vnjav_tv_release/share.png" />
+<meta property="og:url" content="https://haokiet97.github.io/vnjav_tv_release/" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+  :root {
+    --bg: #0b0b0f;
+    --bg-elevated: #131318;
+    --surface: #17171e;
+    --border: #26262f;
+    --border-strong: #34343f;
+    --ink: #f4f4f6;
+    --ink-muted: #a5a5b4;
+    --ink-faint: #7b7b8a;
+    --accent: #ff3b47;
+    --accent-btn: #e11d2e;
+    --accent-btn-hover: #c81020;
+    --accent-hover: #ff5a64;
+    --accent-ink: #ffffff;
+    --ok: #4ade80;
+    --radius: 14px;
+    --radius-sm: 10px;
+    --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 24px 48px -24px rgba(0,0,0,.7);
+    --wrap: 1120px;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: inherit; }
+  img, svg { display: block; max-width: 100%; }
+  .wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: 24px; }
+
+  /* ---------- Focus ---------- */
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .skip {
+    position: absolute; left: 12px; top: -60px;
+    background: var(--accent); color: var(--accent-ink);
+    padding: 12px 18px; border-radius: var(--radius-sm); font-weight: 600;
+    z-index: 100; transition: top .2s ease;
+  }
+  .skip:focus { top: 12px; }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(11,11,15,.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .site-header .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 64px; gap: 16px;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em;
+    text-decoration: none; color: var(--ink);
+  }
+  .brand-mark {
+    width: 30px; height: 30px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent), #c1121f);
+    display: grid; place-items: center; flex: none;
+    box-shadow: 0 6px 18px -6px rgba(255,59,71,.6);
+  }
+  .brand-mark svg { width: 16px; height: 16px; }
+  .nav { display: flex; align-items: center; gap: 6px; }
+  .nav a {
+    text-decoration: none; color: var(--ink-muted); font-weight: 500;
+    font-size: .95rem; padding: 10px 14px; border-radius: 10px;
+    min-height: 44px; display: inline-flex; align-items: center;
+    transition: color .18s ease, background .18s ease;
+  }
+  .nav a:hover { color: var(--ink); background: var(--surface); }
+  .nav .nav-cta {
+    background: var(--accent-btn); color: var(--accent-ink); font-weight: 650;
+    margin-left: 6px;
+  }
+  .nav .nav-cta:hover { background: var(--accent-btn-hover); color: var(--accent-ink); }
+  @media (max-width: 640px) {
+    .nav a.hide-sm { display: none; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    padding: clamp(64px, 12vh, 120px) 0 clamp(72px, 12vh, 128px);
+    border-bottom: 1px solid var(--border);
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(60% 60% at 78% 8%, rgba(255,59,71,.16), transparent 62%),
+      radial-gradient(50% 50% at 10% 90%, rgba(80,86,255,.10), transparent 60%);
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(70% 70% at 50% 30%, #000 30%, transparent 78%);
+    mask-image: radial-gradient(70% 70% at 50% 30%, #000 30%, transparent 78%);
+  }
+  .hero .wrap { position: relative; z-index: 1; }
+  .hero-inner { max-width: 780px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: .82rem; font-weight: 600; letter-spacing: .02em;
+    color: var(--ink-muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 6px 12px 6px 8px; border-radius: 999px; margin: 0 0 26px;
+  }
+  .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgba(74,222,128,.18); }
+  h1 {
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    line-height: 1.04; letter-spacing: -.03em; font-weight: 800;
+    margin: 0 0 22px;
+  }
+  h1 .accent { color: var(--accent); }
+  .lede {
+    font-size: clamp(1.05rem, 2vw, 1.28rem);
+    color: var(--ink-muted); max-width: 620px; margin: 0 0 36px;
+  }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 52px; padding: 0 24px; border-radius: 12px;
+    font-size: 1rem; font-weight: 650; text-decoration: none;
+    border: 1px solid transparent; cursor: pointer;
+    transition: transform .14s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn-primary {
+    background: var(--accent-btn); color: var(--accent-ink);
+    box-shadow: 0 10px 28px -12px rgba(255,59,71,.7);
+  }
+  .btn-primary:hover { background: var(--accent-btn-hover); transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-ghost {
+    background: var(--surface); color: var(--ink); border-color: var(--border-strong);
+  }
+  .btn-ghost:hover { background: var(--bg-elevated); border-color: #45454f; transform: translateY(-1px); }
+
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 34px;
+    color: var(--ink-faint); font-size: .9rem;
+  }
+  .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+  .hero-meta svg { width: 16px; height: 16px; opacity: .8; }
+
+  /* ---------- Section base ---------- */
+  section.block { padding: clamp(64px, 10vh, 104px) 0; border-bottom: 1px solid var(--border); }
+  .sec-head { max-width: 720px; margin-bottom: 40px; }
+  .kicker {
+    font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 14px;
+  }
+  h2 {
+    font-size: clamp(1.7rem, 3.6vw, 2.5rem); line-height: 1.12; letter-spacing: -.02em;
+    font-weight: 780; margin: 0 0 14px;
+  }
+  .sec-head p { color: var(--ink-muted); margin: 0; font-size: 1.05rem; }
+
+  /* ---------- Download cards ---------- */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .card {
+    background: linear-gradient(180deg, var(--surface), var(--bg-elevated));
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 28px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column;
+    transition: border-color .2s ease, transform .2s ease;
+  }
+  .card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+  .card-top { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+  .device-ico {
+    width: 46px; height: 46px; border-radius: 12px; flex: none;
+    display: grid; place-items: center;
+    background: rgba(255,59,71,.12); color: var(--accent);
+    border: 1px solid rgba(255,59,71,.22);
+  }
+  .device-ico svg { width: 24px; height: 24px; }
+  .card h3 { margin: 0; font-size: 1.28rem; letter-spacing: -.01em; }
+  .card .sub { color: var(--ink-faint); font-size: .88rem; margin: 2px 0 0; }
+  .spec { display: grid; gap: 14px; margin: 0 0 24px; }
+  .spec-row { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; font-size: .93rem; }
+  .spec-row dt { color: var(--ink-faint); flex: none; }
+  .spec-row dd { margin: 0; text-align: right; }
+  code, .mono {
+    font-family: var(--mono); font-size: .86em;
+    background: rgba(255,255,255,.05); border: 1px solid var(--border);
+    padding: 2px 7px; border-radius: 6px; color: var(--ink);
+  }
+  .hash {
+    display: flex; align-items: flex-start; gap: 8px; margin-top: auto;
+  }
+  .hash code {
+    flex: 1; word-break: break-all; line-height: 1.5; text-align: left;
+    font-size: .74rem; padding: 10px 12px;
+    color: var(--ink-muted); display: block;
+  }
+  .copy-btn {
+    flex: none; min-width: 44px; min-height: 44px; width: 44px; height: 44px;
+    display: inline-grid; place-items: center;
+    background: var(--bg-elevated); border: 1px solid var(--border-strong);
+    border-radius: 10px; color: var(--ink-muted); cursor: pointer;
+    transition: color .16s ease, border-color .16s ease, background .16s ease;
+  }
+  .copy-btn:hover { color: var(--ink); border-color: #4a4a55; background: var(--surface); }
+  .copy-btn svg { width: 18px; height: 18px; }
+  .copy-btn.copied { color: var(--ok); border-color: rgba(74,222,128,.5); }
+  .card .btn { width: 100%; margin-top: 20px; }
+  .label-hash { font-size: .78rem; color: var(--ink-faint); margin: 22px 0 8px; display: block; }
+
+  /* ---------- Steps / install ---------- */
+  .install-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .panel {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px;
+  }
+  .panel h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; font-size: 1.15rem; }
+  .panel h3 svg { width: 20px; height: 20px; color: var(--accent); flex: none; }
+  ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 16px; }
+  ol.steps li {
+    counter-increment: s; position: relative; padding-left: 40px;
+    color: var(--ink-muted); font-size: .96rem; line-height: 1.55;
+  }
+  ol.steps li::before {
+    content: counter(s); position: absolute; left: 0; top: -1px;
+    width: 26px; height: 26px; border-radius: 8px;
+    display: grid; place-items: center;
+    background: rgba(255,59,71,.12); color: var(--accent);
+    font-weight: 700; font-size: .82rem;
+    border: 1px solid rgba(255,59,71,.25);
+  }
+  ol.steps strong { color: var(--ink); font-weight: 600; }
+  .ota-note {
+    margin-top: 20px; display: flex; gap: 12px; align-items: flex-start;
+    background: var(--bg-elevated); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 16px 18px;
+    color: var(--ink-muted); font-size: .92rem;
+  }
+  .ota-note svg { width: 20px; height: 20px; color: var(--accent); flex: none; margin-top: 1px; }
+
+  /* ---------- Security ---------- */
+  .sec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .mini {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 24px;
+  }
+  .mini .ico {
+    width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center;
+    background: rgba(74,222,128,.1); color: var(--ok);
+    border: 1px solid rgba(74,222,128,.22); margin-bottom: 16px;
+  }
+  .mini .ico svg { width: 22px; height: 22px; }
+  .mini h3 { margin: 0 0 8px; font-size: 1.02rem; }
+  .mini p { margin: 0; color: var(--ink-muted); font-size: .92rem; }
+  .cert-line {
+    margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center;
+    color: var(--ink-faint); font-size: .88rem; min-width: 0;
+  }
+  .cert-line span, .cert-line code { min-width: 0; max-width: 100%; }
+  .cert-line code { color: var(--ink-muted); word-break: break-all; overflow-wrap: anywhere; }
+
+  /* ---------- Footer ---------- */
+  footer.site-footer { padding: 48px 0 40px; background: var(--bg-elevated); border-top: 1px solid var(--border); }
+  .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: flex-start; }
+  .footer-brand p { color: var(--ink-faint); font-size: .9rem; margin: 10px 0 0; max-width: 340px; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 8px 8px; }
+  .footer-links a {
+    color: var(--ink-muted); text-decoration: none; font-size: .9rem;
+    padding: 10px 12px; border-radius: 8px; min-height: 44px; display: inline-flex; align-items: center;
+    transition: color .16s ease, background .16s ease;
+  }
+  .footer-links a:hover { color: var(--ink); background: var(--surface); }
+  .footer-bottom {
+    margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between;
+    color: var(--ink-faint); font-size: .84rem;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px) {
+    .grid-2, .install-grid { grid-template-columns: 1fr; }
+    .sec-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 540px) {
+    .wrap { padding-inline: 18px; }
+    .cta-row .btn { width: 100%; }
+    .card, .panel, .mini { padding: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#tai-ve">Chuyển đến phần tải về</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="VNJav — về đầu trang">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="#fff"/></svg>
+      </span>
+      VNJav
+    </a>
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a class="hide-sm" href="#tai-ve">Tải về</a>
+      <a class="hide-sm" href="#huong-dan">Hướng dẫn</a>
+      <a class="hide-sm" href="#an-toan">An toàn</a>
+      <a class="nav-cta" href="#tai-ve">Tải ngay</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-inner">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Phiên bản v1.0.1 · Android 9+</p>
+        <h1 id="hero-title">Trình xem phim &amp; giải trí cho <span class="accent">Android TV</span> và Mobile</h1>
+        <p class="lede">VNJav là ứng dụng xem phim gọn nhẹ cho Android TV và điện thoại Android. Tải APK chính thức, kiểm tra SHA-256, và cập nhật ngay trong ứng dụng.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/haokiet97/vnjav_tv_release/releases/latest/download/vnjav-tv-1.0.1.apk">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            Tải cho Android TV
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/haokiet97/vnjav_tv_release/releases/latest/download/vnjav-mobile-1.0.1.apk">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M11 18.5h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            Tải cho Mobile
+          </a>
+        </div>
+        <div class="hero-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> APK ký chính thức</span>
+          <span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Miễn phí · MIT</span>
+          <span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Cập nhật OTA trong app</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Download cards ===== -->
+  <section class="block" id="tai-ve" aria-labelledby="dl-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Tải về</p>
+        <h2 id="dl-title">Chọn đúng bản cho thiết bị của bạn</h2>
+        <p>Hai gói APK riêng cho Android TV và điện thoại. Nút tải luôn trỏ bản mới nhất; thông tin kích thước và SHA-256 dưới đây là <strong>snapshot của bản v1.0.1</strong>.</p>
+      </div>
+      <div class="grid-2">
+
+        <!-- TV card -->
+        <article class="card" aria-labelledby="tv-card-title">
+          <div class="card-top">
+            <span class="device-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            <div>
+              <h3 id="tv-card-title">Android TV</h3>
+              <p class="sub">Dành cho TV box &amp; smart TV Android</p>
+            </div>
+          </div>
+          <dl class="spec">
+            <div class="spec-row"><dt>Mã ứng dụng</dt><dd><code>tv.vnjav</code></dd></div>
+            <div class="spec-row"><dt>Phiên bản</dt><dd>1.0.1 <span style="color:var(--ink-faint)">(versionCode 2)</span></dd></div>
+            <div class="spec-row"><dt>Kích thước</dt><dd>3.21 MB</dd></div>
+            <div class="spec-row"><dt>Yêu cầu</dt><dd>Android 9+ (minSdk 28)</dd></div>
+          </dl>
+          <span class="label-hash">SHA-256</span>
+          <div class="hash">
+            <code id="tv-hash">0fcdd5d66d1f1ad0165de4f556f76a575648499d4acaee767c61ccef6abf485a</code>
+            <button class="copy-btn" type="button" data-copy="tv-hash" aria-label="Sao chép SHA-256 của bản TV">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 012-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <a class="btn btn-primary" href="https://github.com/haokiet97/vnjav_tv_release/releases/latest/download/vnjav-tv-1.0.1.apk">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            Tải APK cho TV
+          </a>
+        </article>
+
+        <!-- Mobile card -->
+        <article class="card" aria-labelledby="mo-card-title">
+          <div class="card-top">
+            <span class="device-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="6" y="2.5" width="12" height="19" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M11 18.5h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            <div>
+              <h3 id="mo-card-title">Mobile</h3>
+              <p class="sub">Điện thoại &amp; máy tính bảng Android</p>
+            </div>
+          </div>
+          <dl class="spec">
+            <div class="spec-row"><dt>Mã ứng dụng</dt><dd><code>tv.vnjav.mobile</code></dd></div>
+            <div class="spec-row"><dt>Phiên bản</dt><dd>1.0.1 <span style="color:var(--ink-faint)">(versionCode 2)</span></dd></div>
+            <div class="spec-row"><dt>Kích thước</dt><dd>3.18 MB</dd></div>
+            <div class="spec-row"><dt>Yêu cầu</dt><dd>Android 9+ (minSdk 28)</dd></div>
+          </dl>
+          <span class="label-hash">SHA-256</span>
+          <div class="hash">
+            <code id="mo-hash">a3d0749e6837680542ce16ac72d133d8cb32074a7e4b285ddb8c3466ac28fb0f</code>
+            <button class="copy-btn" type="button" data-copy="mo-hash" aria-label="Sao chép SHA-256 của bản Mobile">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 012-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <a class="btn btn-primary" href="https://github.com/haokiet97/vnjav_tv_release/releases/latest/download/vnjav-mobile-1.0.1.apk">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            Tải APK cho Mobile
+          </a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Install guide ===== -->
+  <section class="block" id="huong-dan" aria-labelledby="guide-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Hướng dẫn cài đặt</p>
+        <h2 id="guide-title">Cài đặt trong vài bước</h2>
+        <p>VNJav phân phối dạng APK trực tiếp, không qua cửa hàng ứng dụng. Bạn cần cho phép cài từ nguồn ngoài một lần.</p>
+      </div>
+      <div class="install-grid">
+
+        <div class="panel">
+          <h3><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg> Trên Android TV</h3>
+          <ol class="steps">
+            <li>Tải file <strong>APK cho TV</strong>, hoặc chép qua USB / dùng app Downloader trên TV.</li>
+            <li>Nếu dùng máy tính: <code>adb install -r vnjav-tv-1.0.1.apk</code>.</li>
+            <li>Trên TV, vào <strong>Cài đặt → Bảo mật → Cài ứng dụng không rõ nguồn gốc</strong> và bật cho trình quản lý file / Downloader.</li>
+            <li>Mở file APK và chọn <strong>Cài đặt</strong>, sau đó mở VNJav từ màn hình chính.</li>
+          </ol>
+        </div>
+
+        <div class="panel">
+          <h3><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M11 18.5h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg> Trên điện thoại</h3>
+          <ol class="steps">
+            <li>Tải file <strong>APK cho Mobile</strong> về máy.</li>
+            <li>Mở file. Nếu bị chặn, vào <strong>Cài đặt → Ứng dụng → Cài đặt ứng dụng đặc biệt → Cài ứng dụng chưa rõ nguồn gốc</strong>.</li>
+            <li>Bật quyền cho <strong>trình duyệt hoặc trình quản lý file</strong> đang mở file APK.</li>
+            <li>Chọn <strong>Cài đặt</strong> và mở VNJav. Yêu cầu Android 9 trở lên.</li>
+          </ol>
+        </div>
+
+      </div>
+      <div class="ota-note">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8v5m0 3.5h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/></svg>
+        <div>Cập nhật OTA: sau khi cài, mở <strong>Cài đặt trong ứng dụng → Kiểm tra cập nhật</strong> để nhận bản mới qua manifest <code>update.json</code> / <code>update-mobile.json</code> mà không phải tải lại thủ công.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Security ===== -->
+  <section class="block" id="an-toan" aria-labelledby="sec-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">An toàn &amp; bảo mật</p>
+        <h2 id="sec-title">Xác minh trước khi cài</h2>
+        <p>Chỉ tải APK từ kênh chính thức này. Mọi bản phát hành đều được ký bằng cùng một chứng chỉ cố định.</p>
+      </div>
+      <div class="sec-grid">
+        <div class="mini">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>Kiểm tra SHA-256</h3>
+          <p>Đối chiếu mã băm đầy đủ ở trên (hoặc file <code>.sha256</code> cạnh mỗi APK) với file tải về. Lệnh: <code>sha256sum &lt;apk&gt;</code>.</p>
+        </div>
+        <div class="mini">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M7 11V8a5 5 0 0110 0v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="4.5" y="11" width="15" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="16" r="1.4" fill="currentColor"/></svg>
+          </span>
+          <h3>Chữ ký cố định</h3>
+          <p>APK được ký bằng chứng chỉ <code>CN=VNJav, OU=Release, O=VNJav</code>. Cập nhật OTA yêu cầu cùng chữ ký nên bản giả mạo sẽ không cài đè được.</p>
+        </div>
+        <div class="mini">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5m0 14h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M7 15l4-4 3 3 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>Nguồn mở · MIT</h3>
+          <p>Tránh tải APK từ nguồn lạ hoặc link rút gọn. Xem mã nguồn và ghi chú phát hành tại repo chính thức.</p>
+        </div>
+      </div>
+      <div class="cert-line">
+        <span>Chứng chỉ ký:</span>
+        <code>CN=VNJav, OU=Release, O=VNJav, L=Hanoi, C=VN</code>
+        <span>· SHA-256: <code>c576d58835dd90502e0b9a34ea27c0b43caba6ae85b10fa4415abe0e23188287</code></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer" aria-labelledby="footer-title">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h2 id="footer-title" style="font-size:1.1rem;margin:0;">VNJav</h2>
+          <p>Trình xem phim &amp; giải trí cho Android TV và Mobile. Phát hành dưới giấy phép MIT, ký APK chính thức.</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/haokiet97/vnjav_tv_release">Kho phát hành</a>
+          <a href="https://github.com/haokiet97/vnjav_tv_release/releases/latest">Bản phát hành mới nhất</a>
+          <a href="https://github.com/haokiet97/vnjav_tv_release/releases/latest/download/vnjav-tv-1.0.1.apk.sha256">SHA-256 bản TV</a>
+          <a href="https://github.com/haokiet97/vnjav_tv_release/releases/latest/download/vnjav-mobile-1.0.1.apk.sha256">SHA-256 bản Mobile</a>
+          <a href="https://github.com/haokiet97/vnjav_tv_release/blob/main/LICENSE">Giấy phép MIT</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 VNJav · Giấy phép MIT</span>
+        <span>Android TV &amp; Mobile · v1.0.1</span>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-copy');
+        var text = document.getElementById(id) ? document.getElementById(id).textContent.trim() : '';
+        var done = function () {
+          btn.classList.add('copied');
+          var prev = btn.getAttribute('aria-label');
+          btn.setAttribute('aria-label', 'Đã sao chép SHA-256');
+          setTimeout(function () {
+            btn.classList.remove('copied');
+            if (prev) btn.setAttribute('aria-label', prev);
+          }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallback(text, done); });
+        } else {
+          fallback(text, done);
+        }
+      });
+    });
+    function fallback(text, done) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      } catch (e) { /* ignore */ }
+    }
+  })();
+</script>
+</body>
+</html>
