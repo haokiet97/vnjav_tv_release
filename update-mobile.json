@@ -1,11 +1,11 @@
 {
-  "versionCode": 4,
-  "versionName": "1.0.3",
+  "versionCode": 5,
+  "versionName": "1.0.4",
   "minSupportedApi": 28,
-  "apkUrl": "https://github.com/haokiet97/vnjav_tv_release/releases/download/v1.0.3/vnjav-mobile-1.0.3.apk",
-  "sizeBytes": 29839387,
-  "sha256": "c4319eaf3960710cf5710589ac57483b37938d35be5e1c2f65e7aad431e4eb56",
-  "changelog": "Thêm tính năng Mint token qua Tor (đổi IP khi lấy token) + fix nhỏ",
+  "apkUrl": "https://github.com/haokiet97/vnjav_tv_release/releases/download/v1.0.4/vnjav-mobile-1.0.4.apk",
+  "sizeBytes": 29922471,
+  "sha256": "79061493b397543a921771469339f3addba06f30c3a40ca4ae9bd7b9dbbc7a77",
+  "changelog": "Thêm đăng nhập/đăng ký tài khoản; giữ màn hình sáng + nút tua ±10s ở màn chi tiết; fix mint khi Tor tắt",
   "mandatory": false,
-  "publishedAt": "2026-12-06T03:32:49Z"
+  "publishedAt": "2026-12-06T08:11:49Z"
 }
