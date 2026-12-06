@@ -1,11 +1,11 @@
 {
-  "versionCode": 3,
-  "versionName": "1.0.2",
+  "versionCode": 4,
+  "versionName": "1.0.3",
   "minSupportedApi": 28,
-  "apkUrl": "https://github.com/haokiet97/vnjav_tv_release/releases/download/v1.0.2/vnjav-tv-1.0.2.apk",
-  "sizeBytes": 3364604,
-  "sha256": "a76fcd3369688ef7f8454b4711c174c4bc64300f6f3fbebcf78241e9f818f219",
-  "changelog": "- Bản 1.0.2: ổn định build/test, đồng bộ versionCode cho OTA\n- Tối ưu giới hạn lượt: tái dùng token phát còn hạn\n- Cập nhật OTA trong ứng dụng",
+  "apkUrl": "https://github.com/haokiet97/vnjav_tv_release/releases/download/v1.0.3/vnjav-tv-1.0.3.apk",
+  "sizeBytes": 29816973,
+  "sha256": "13d35e1ff657640d27945bac68c7307033cd1600f5deed3a786ed3977cb75515",
+  "changelog": "Thêm tính năng Mint token qua Tor (đổi IP khi lấy token) + fix nhỏ",
   "mandatory": false,
-  "publishedAt": "2026-12-06T01:33:11Z"
+  "publishedAt": "2026-12-06T03:32:49Z"
 }

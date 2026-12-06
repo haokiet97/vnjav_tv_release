@@ -9,25 +9,25 @@ Signed release APKs for the VNJav client, shipped in two flavors from one codeba
 
 🌐 **Trang tải & giới thiệu:** https://haokiet97.github.io/vnjav_tv_release/
 
-## Latest: v1.0.2 (versionCode 3)
+## Latest: v1.0.3 (versionCode 4)
 
 | File | Size | SHA-256 |
 | --- | --- | --- |
-| `vnjav-tv-1.0.2.apk` | 3,364,604 B (3.21 MB) | `a76fcd3369688ef7f8454b4711c174c4bc64300f6f3fbebcf78241e9f818f219` |
-| `vnjav-mobile-1.0.2.apk` | 3,383,798 B (3.23 MB) | `17d39fdf34b4074ec7f7344435dc3daeeaf2038c6b3f86b78d90f42ebd92903a` |
+| `vnjav-tv-1.0.3.apk` | 29,816,973 B (~28.4 MB) | `13d35e1ff657640d27945bac68c7307033cd1600f5deed3a786ed3977cb75515` |
+| `vnjav-mobile-1.0.3.apk` | 29,839,387 B (~28.5 MB) | `c4319eaf3960710cf5710589ac57483b37938d35be5e1c2f65e7aad431e4eb56` |
 
 - Direct download (always latest):
-  - TV → https://github.com/haokiet97/vnjav_tv_release/releases/latest/download/vnjav-tv-1.0.2.apk
-  - Mobile → https://github.com/haokiet97/vnjav_tv_release/releases/latest/download/vnjav-mobile-1.0.2.apk
+  - TV → https://github.com/haokiet97/vnjav_tv_release/releases/latest/download/vnjav-tv-1.0.3.apk
+  - Mobile → https://github.com/haokiet97/vnjav_tv_release/releases/latest/download/vnjav-mobile-1.0.3.apk
 - OTA manifests: [`update.json`](update.json) (TV) · [`update-mobile.json`](update-mobile.json) (Mobile)
 - Checksums: `*.apk.sha256` next to each APK.
 
-### Thay đổi v1.0.2
-- **Mobile — trình phát nâng cấp:** cử chỉ chạm (tap ẩn/hiện, double-tap tua ±10s, nhấn giữ 2x),
-  vuốt trái = độ sáng / phải = âm lượng, tự ẩn điều khiển, tốc độ phát, tỉ lệ khung hình,
-  toàn màn hình (immersive), giữ sáng màn hình.
-- **Mobile — phát video ngay ở màn chi tiết:** khung 16:9 phát inline, có thanh tua; chạm để mở
-  toàn màn hình (landscape) và tiếp tục đúng vị trí đang xem.
+### Thay đổi v1.0.3
+- **Mint token qua Tor (đổi IP):** khi hết **5 lượt/ngày theo IP** ở mạng nhà, bật trong Cài đặt
+  để **mint token qua Tor exit IP khác**; token portable nên vẫn **phát trên mạng nhà** (nhanh).
+  Nhúng sẵn Tor (không cần cài thêm); có nút "Khởi động lại Tor" để đổi exit khi bị chặn.
+- **Gói APK lớn hơn (~28 MB):** do kèm `libtor.so` (arm64-v8a, armeabi-v7a, x86_64 — bỏ x86 32-bit).
+  Lần đầu cài/tải lâu hơn; khuyến nghị WiFi.
 - **Tối ưu giới hạn lượt:** tái dùng token phát còn hạn, cache theo hạn token; chỉ báo "hết lượt"
   khi thực sự không còn nguồn phát.
 - Ổn định build/test; đồng bộ versionCode cho OTA.
@@ -36,10 +36,10 @@ Signed release APKs for the VNJav client, shipped in two flavors from one codeba
 
 ```bash
 # Android TV (adb)
-adb install -r vnjav-tv-1.0.2.apk
+adb install -r vnjav-tv-1.0.3.apk
 
 # Phone/tablet (adb)
-adb install -r vnjav-mobile-1.0.2.apk
+adb install -r vnjav-mobile-1.0.3.apk
 ```
 
 On Android TV you can also use the **Downloader** app (AFTVnews) with the **permanent** code **`9126217`**
@@ -51,9 +51,9 @@ device and allow "Install unknown apps" for the browser / file manager.
 ## Verify signature & checksum
 
 ```bash
-sha256sum vnjav-tv-1.0.2.apk      # must match the table above
+sha256sum vnjav-tv-1.0.3.apk      # must match the table above
 
-apksigner verify --print-certs vnjav-tv-1.0.2.apk
+apksigner verify --print-certs vnjav-tv-1.0.3.apk
 # Signer #1 certificate DN: CN=VNJav, OU=Release, O=VNJav, L=Hanoi, C=VN
 # Signer #1 certificate SHA-256 digest: c576d58835dd90502e0b9a34ea27c0b43caba6ae85b10fa4415abe0e23188287
 ```

@@ -1,11 +1,11 @@
 {
-  "versionCode": 3,
-  "versionName": "1.0.2",
+  "versionCode": 4,
+  "versionName": "1.0.3",
   "minSupportedApi": 28,
-  "apkUrl": "https://github.com/haokiet97/vnjav_tv_release/releases/download/v1.0.2/vnjav-mobile-1.0.2.apk",
-  "sizeBytes": 3383798,
-  "sha256": "17d39fdf34b4074ec7f7344435dc3daeeaf2038c6b3f86b78d90f42ebd92903a",
-  "changelog": "- Trình phát nâng cấp: cử chỉ tap/double-tap/nhấn giữ 2x, vuốt sáng & âm lượng, tốc độ, tỉ lệ khung hình, toàn màn hình\n- Phát video inline 16:9 ngay ở màn chi tiết, chạm mở toàn màn hình tiếp đúng vị trí\n- Tối ưu giới hạn lượt: tái dùng token còn hạn",
+  "apkUrl": "https://github.com/haokiet97/vnjav_tv_release/releases/download/v1.0.3/vnjav-mobile-1.0.3.apk",
+  "sizeBytes": 29839387,
+  "sha256": "c4319eaf3960710cf5710589ac57483b37938d35be5e1c2f65e7aad431e4eb56",
+  "changelog": "Thêm tính năng Mint token qua Tor (đổi IP khi lấy token) + fix nhỏ",
   "mandatory": false,
-  "publishedAt": "2026-12-06T01:33:11Z"
+  "publishedAt": "2026-12-06T03:32:49Z"
 }
