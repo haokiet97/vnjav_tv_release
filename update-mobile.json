@@ -1,11 +1,11 @@
 {
-  "versionCode": 2,
-  "versionName": "1.0.1",
+  "versionCode": 3,
+  "versionName": "1.0.2",
   "minSupportedApi": 28,
-  "apkUrl": "https://github.com/haokiet97/vnjav_tv_release/releases/download/v1.0.1/vnjav-mobile-1.0.1.apk",
-  "sizeBytes": 3335733,
-  "sha256": "a3d0749e6837680542ce16ac72d133d8cb32074a7e4b285ddb8c3466ac28fb0f",
-  "changelog": "- Bản 1.0.1 mobile: grid 2 cột, detail dọc, player landscape, vietsub\n- OTA: kiểm tra/tải/cài bản mới, sửa lỗi manifest phiên bản\n- Ổn định build/test",
+  "apkUrl": "https://github.com/haokiet97/vnjav_tv_release/releases/download/v1.0.2/vnjav-mobile-1.0.2.apk",
+  "sizeBytes": 3383798,
+  "sha256": "17d39fdf34b4074ec7f7344435dc3daeeaf2038c6b3f86b78d90f42ebd92903a",
+  "changelog": "- Trình phát nâng cấp: cử chỉ tap/double-tap/nhấn giữ 2x, vuốt sáng & âm lượng, tốc độ, tỉ lệ khung hình, toàn màn hình\n- Phát video inline 16:9 ngay ở màn chi tiết, chạm mở toàn màn hình tiếp đúng vị trí\n- Tối ưu giới hạn lượt: tái dùng token còn hạn",
   "mandatory": false,
-  "publishedAt": "2026-12-05T16:48:02Z"
+  "publishedAt": "2026-12-06T01:33:11Z"
 }

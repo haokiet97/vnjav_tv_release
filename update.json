@@ -1,11 +1,11 @@
 {
-  "versionCode": 2,
-  "versionName": "1.0.1",
+  "versionCode": 3,
+  "versionName": "1.0.2",
   "minSupportedApi": 28,
-  "apkUrl": "https://github.com/haokiet97/vnjav_tv_release/releases/download/v1.0.1/vnjav-tv-1.0.1.apk",
-  "sizeBytes": 3360908,
-  "sha256": "0fcdd5d66d1f1ad0165de4f556f76a575648499d4acaee767c61ccef6abf485a",
-  "changelog": "- Bản 1.0.1: ổn định build/test, đồng bộ version, sửa OTA mobile\n- TV: Home/Detail/Search/Settings, player HLS, vietsub\n- Cập nhật OTA trong ứng dụng",
+  "apkUrl": "https://github.com/haokiet97/vnjav_tv_release/releases/download/v1.0.2/vnjav-tv-1.0.2.apk",
+  "sizeBytes": 3364604,
+  "sha256": "a76fcd3369688ef7f8454b4711c174c4bc64300f6f3fbebcf78241e9f818f219",
+  "changelog": "- Bản 1.0.2: ổn định build/test, đồng bộ versionCode cho OTA\n- Tối ưu giới hạn lượt: tái dùng token phát còn hạn\n- Cập nhật OTA trong ứng dụng",
   "mandatory": false,
-  "publishedAt": "2026-12-05T16:48:02Z"
+  "publishedAt": "2026-12-06T01:33:11Z"
 }
