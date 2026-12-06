@@ -1,11 +1,11 @@
 {
-  "versionCode": 6,
-  "versionName": "1.0.5",
+  "versionCode": 7,
+  "versionName": "1.0.6",
   "minSupportedApi": 28,
-  "apkUrl": "https://github.com/haokiet97/vnjav_tv_release/releases/download/v1.0.5/vnjav-mobile-1.0.5.apk",
-  "sizeBytes": 29941943,
-  "sha256": "e914902043974e4d89a3953ce118427939fb3f3e12ae9e9fb3c480ece0f8608b",
-  "changelog": "Popup khoi dong lai Tor khi het 5 luot xem (tu dong retry, lay luot moi qua exit IP moi)",
+  "apkUrl": "https://github.com/haokiet97/vnjav_tv_release/releases/download/v1.0.6/vnjav-mobile-1.0.6.apk",
+  "sizeBytes": 29942487,
+  "sha256": "a013bff97fb153271d4eea59bf06ead64c9b5eb738e875f06afbf62a77c111a7",
+  "changelog": "Gộp 1 trình phát: inline ở màn chi tiết và toàn màn hình landscape nay là cùng một player (không giật, giữ vị trí, đủ gesture/controls)",
   "mandatory": false,
-  "publishedAt": "2026-12-06T14:25:45Z"
+  "publishedAt": "2026-12-06T16:22:43Z"
 }
