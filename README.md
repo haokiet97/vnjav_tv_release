@@ -42,8 +42,8 @@ adb install -r vnjav-tv-1.0.2.apk
 adb install -r vnjav-mobile-1.0.2.apk
 ```
 
-On Android TV you can also use the **Downloader** app (AFTVnews) with code **`6602595`**
-(`aftv.news/6602595`) to grab the TV APK directly. Or sideload manually: open the APK on the
+On Android TV you can also use the **Downloader** app (AFTVnews) with code **`9126217`**
+(`aftv.news/9126217`) to grab the TV APK directly. Or sideload manually: open the APK on the
 device and allow "Install unknown apps" for the browser / file manager.
 
 ## Verify signature & checksum
