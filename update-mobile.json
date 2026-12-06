@@ -1,11 +1,11 @@
 {
-  "versionCode": 5,
-  "versionName": "1.0.4",
+  "versionCode": 6,
+  "versionName": "1.0.5",
   "minSupportedApi": 28,
-  "apkUrl": "https://github.com/haokiet97/vnjav_tv_release/releases/download/v1.0.4/vnjav-mobile-1.0.4.apk",
-  "sizeBytes": 29922471,
-  "sha256": "79061493b397543a921771469339f3addba06f30c3a40ca4ae9bd7b9dbbc7a77",
-  "changelog": "Thêm đăng nhập/đăng ký tài khoản; giữ màn hình sáng + nút tua ±10s ở màn chi tiết; fix mint khi Tor tắt",
+  "apkUrl": "https://github.com/haokiet97/vnjav_tv_release/releases/download/v1.0.5/vnjav-mobile-1.0.5.apk",
+  "sizeBytes": 29941943,
+  "sha256": "e914902043974e4d89a3953ce118427939fb3f3e12ae9e9fb3c480ece0f8608b",
+  "changelog": "Popup khoi dong lai Tor khi het 5 luot xem (tu dong retry, lay luot moi qua exit IP moi)",
   "mandatory": false,
-  "publishedAt": "2026-12-06T08:11:49Z"
+  "publishedAt": "2026-12-06T14:25:45Z"
 }

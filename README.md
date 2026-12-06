@@ -9,36 +9,34 @@ Signed release APKs for the VNJav client, shipped in two flavors from one codeba
 
 🌐 **Trang tải & giới thiệu:** https://haokiet97.github.io/vnjav_tv_release/
 
-## Latest: v1.0.4 (versionCode 5)
+## Latest: v1.0.5 (versionCode 6)
 
 | File | Size | SHA-256 |
 | --- | --- | --- |
-| `vnjav-tv-1.0.4.apk` | 29,866,125 B (~28.5 MB) | `db6a1877e916b6f40f8fb2b00f9831fd1ff310d41eb1ce1df15f769ad16abcf1` |
-| `vnjav-mobile-1.0.4.apk` | 29,922,471 B (~28.5 MB) | `79061493b397543a921771469339f3addba06f30c3a40ca4ae9bd7b9dbbc7a77` |
+| `vnjav-tv-1.0.5.apk` | 29,869,217 B (~28.5 MB) | `dfe5eba0a235a1a912f1f43f4c498c3446952da3ad200d100bd30bdc45679d4a` |
+| `vnjav-mobile-1.0.5.apk` | 29,941,943 B (~28.5 MB) | `e914902043974e4d89a3953ce118427939fb3f3e12ae9e9fb3c480ece0f8608b` |
 
 - Direct download (always latest):
   - TV → https://github.com/haokiet97/vnjav_tv_release/releases/latest/download/vnjav-tv-latest.apk
   - Mobile → https://github.com/haokiet97/vnjav_tv_release/releases/latest/download/vnjav-mobile-latest.apk
-  - (Bản cố định: [`vnjav-tv-1.0.4.apk`](https://github.com/haokiet97/vnjav_tv_release/releases/download/v1.0.4/vnjav-tv-1.0.4.apk) · [`vnjav-mobile-1.0.4.apk`](https://github.com/haokiet97/vnjav_tv_release/releases/download/v1.0.4/vnjav-mobile-1.0.4.apk))
+  - (Bản cố định: [`vnjav-tv-1.0.5.apk`](https://github.com/haokiet97/vnjav_tv_release/releases/download/v1.0.5/vnjav-tv-1.0.5.apk) · [`vnjav-mobile-1.0.5.apk`](https://github.com/haokiet97/vnjav_tv_release/releases/download/v1.0.5/vnjav-mobile-1.0.5.apk))
 - OTA manifests: [`update.json`](update.json) (TV) · [`update-mobile.json`](update-mobile.json) (Mobile)
 - Checksums: `*.apk.sha256` next to each APK.
 
-### Thay đổi v1.0.4
-- **Đăng nhập / Đăng ký (mobile):** tài khoản vnjav (đăng nhập, đăng ký, khôi phục phiên, ghi nhớ đăng
-  nhập 1 chạm, đăng xuất). Mở từ icon **Tài khoản** ở Home hoặc mục **Tài khoản** trong Cài đặt.
-- **Màn chi tiết:** giữ **màn hình sáng** khi xem video (không tự khoá sau một lúc) + thêm
-  **nút tua ±10 giây** (⏪/⏩) quanh nút phát/tạm dừng.
-- **Fix mint khi tắt Tor:** khi Tor tắt, mint token qua IP nhà bình thường (trước đây có thể bị chặn).
-- Ký cùng chứng chỉ `CN=VNJav` → OTA cập nhật không lỗi chữ ký.
+### Thay đổi v1.0.5
+- **Popup khởi động lại Tor khi hết lượt:** khi hết 5 lượt xem (gate key theo IP) và đang bật mint qua Tor,
+  app hiện popup hỏi có khởi động lại Tor để lấy lượt mới. Bấm xác nhận → app tự restart Tor, chờ kết nối
+  tới exit IP mới rồi **tự động phát lại** trên IP mới — không cần vào Cài đặt thủ công.
+- Hết lượt khi **tắt** mint qua Tor → vẫn hiện thông báo cũ (không popup).
 
 ## Install
 
 ```bash
 # Android TV (adb)
-adb install -r vnjav-tv-1.0.4.apk
+adb install -r vnjav-tv-1.0.5.apk
 
 # Phone/tablet (adb)
-adb install -r vnjav-mobile-1.0.4.apk
+adb install -r vnjav-mobile-1.0.5.apk
 ```
 
 On Android TV you can also use the **Downloader** app (AFTVnews) with the **permanent** code **`9126217`**
@@ -50,9 +48,9 @@ device and allow "Install unknown apps" for the browser / file manager.
 ## Verify signature & checksum
 
 ```bash
-sha256sum vnjav-tv-1.0.4.apk      # must match the table above
+sha256sum vnjav-tv-1.0.5.apk      # must match the table above
 
-apksigner verify --print-certs vnjav-tv-1.0.4.apk
+apksigner verify --print-certs vnjav-tv-1.0.5.apk
 # Signer #1 certificate DN: CN=VNJav, OU=Release, O=VNJav, L=Hanoi, C=VN
 # Signer #1 certificate SHA-256 digest: c576d58835dd90502e0b9a34ea27c0b43caba6ae85b10fa4415abe0e23188287
 ```
