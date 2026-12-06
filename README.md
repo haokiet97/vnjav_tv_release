@@ -42,8 +42,10 @@ adb install -r vnjav-tv-1.0.2.apk
 adb install -r vnjav-mobile-1.0.2.apk
 ```
 
-On Android TV you can also use the **Downloader** app (AFTVnews) with code **`9126217`**
-(`aftv.news/9126217`) to grab the TV APK directly. Or sideload manually: open the APK on the
+On Android TV you can also use the **Downloader** app (AFTVnews) with the **permanent** code **`9126217`**
+(`aftv.news/9126217`) — it always serves the latest TV APK
+(`releases/latest/download/vnjav-tv-latest.apk`), so the code never needs to change. Or sideload
+manually: open the APK on the
 device and allow "Install unknown apps" for the browser / file manager.
 
 ## Verify signature & checksum
@@ -71,6 +73,18 @@ update-mobile.json    # OTA manifest — Mobile
 apk/                  # mirrored signed APKs + .sha256
 LICENSE               # MIT
 ```
+
+## Release convention (stable Downloader code)
+
+Every release must upload, **in addition** to the versioned APKs, fixed-name assets with identical
+contents:
+
+- `vnjav-tv-latest.apk` (+ `.sha256`)
+- `vnjav-mobile-latest.apk` (+ `.sha256`)
+
+This keeps `https://github.com/haokiet97/vnjav_tv_release/releases/latest/download/vnjav-tv-latest.apk`
+pointing at the newest TV build, so the permanent Downloader code **9126217** (`aftv.news/9126217`)
+keeps working across versions without creating a new code.
 
 ## License
 
